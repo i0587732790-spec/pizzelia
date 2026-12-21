@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzélia Jerusalem</title>
+<meta name="claude:search" content="Website draft for a kosher pizzeria in Jerusalem. Visitors spin a large round board of pizzas, open dish details, the full menu with prices, a pizza deal, customer reviews, the kashrut supervision, delivery links and the address. Black and candy-pink design with a cartoon pizza mascot and big condensed lettering, in the style of a modern restaurant landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@125,900&family=Inter:wght@400;600;700&family=Lobster&family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--black:#0e0c0c;--ink2:#1a1516;--pink:#f68bb5;--deep:#c2185b;--olive:#262e20;--green:#1d8a3c;--mute:#f6d3e1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--black);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.logo{display:block;width:150px;aspect-ratio:1145/141;background:var(--pink);-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat}
+.logo span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;text-transform:uppercase}
+h2{font-size:clamp(40px,6vw,76px)}
+.kicker{color:var(--pink);font-weight:700;margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--pink);color:var(--black);font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:hover{background:#fff}
+.btn.line{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+.btn.off{background:rgba(255,255,255,.12);color:var(--mute);cursor:default}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);background:rgba(14,12,12,.9);backdrop-filter:blur(10px)}
+nav .links{display:flex;gap:22px;margin-inline-start:auto;flex-wrap:wrap}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.langs button{min-width:44px;min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:700 14px Inter,Rubik,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--pink);color:var(--black)}
+nav .links a{text-decoration:none;font-weight:600;color:var(--mute)}
+nav .links a:hover{color:var(--pink)}
+nav .btn{min-height:42px;padding:0 18px}
+@media(max-width:760px){nav .links{display:none}.langs{margin-inline-start:auto}nav .cta{display:none}.logo{width:124px}}
+
+.hero{position:relative;height:min(92vh,820px);min-height:620px;background:radial-gradient(60% 75% at 78% 50%,#3d1527,var(--black) 72%);overflow:hidden}
+.stage{position:absolute;inset:0;touch-action:pan-y}
+.wheel{position:absolute;left:0;top:0;width:0;height:0;transition:transform 1.4s cubic-bezier(.45,0,.2,1)}.wheel.drag{transition:none}.stage{cursor:grab}.stage:active{cursor:grabbing}
+.disc{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,0,0,0) 55%,rgba(60,0,25,.35) 71%),repeating-linear-gradient(90deg,#f4b6cd 0 54px,#e39ab7 54px 57px);box-shadow:0 50px 100px rgba(0,0,0,.65),inset 0 0 0 16px #cf7a9d,inset 0 0 0 19px #b9607f}
+.dish{position:absolute;left:0;top:0;cursor:pointer;border:0;padding:0;background:none}
+.dish img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 30px rgba(60,0,25,.5))}
+.dish.tray img{object-fit:contain}
+.hinfo{position:absolute;inset-inline-start:max(5vw,16px);top:50%;transform:translateY(-56%);width:min(44%,540px);z-index:2}
+.hinfo h1{font-size:clamp(52px,7.4vw,112px)}
+.hinfo p.d{max-width:38ch;color:var(--mute);font-size:17px;margin:16px 0}
+.hinfo .anim{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hinfo .anim:nth-child(2){animation-delay:.06s}.hinfo .anim:nth-child(3){animation-delay:.12s}.hinfo .anim:nth-child(4){animation-delay:.18s}.hinfo .anim:nth-child(5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tags span{border:1px solid rgba(246,139,181,.6);color:var(--pink);border-radius:6px;padding:3px 10px;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.linkbtn{background:none;border:0;color:#fff;font:600 15px Inter,Rubik,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 6px}
+.ctl{position:absolute;left:max(5vw,16px);bottom:32px;display:flex;align-items:center;gap:14px;font-weight:700;z-index:3}
+.ctl button{width:48px;height:48px;border-radius:50%;border:2px solid var(--pink);background:rgba(14,12,12,.6);color:var(--pink);font-size:20px;cursor:pointer}
+.ctl button:hover{background:var(--pink);color:var(--black)}
+dialog{border:0;border-radius:24px;padding:0;background:#1a1516;color:#fff;width:min(92vw,560px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(10,5,8,.6);backdrop-filter:blur(6px)}
+.det{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:26px;align-items:start}
+.det img{width:150px;aspect-ratio:1;object-fit:contain}
+.det.tray img{object-fit:contain}
+.det h3{margin:0;font-family:Anton,Rubik,Impact,sans-serif;font-weight:400;font-size:38px;text-transform:uppercase;line-height:1.05}
+.det p{color:var(--mute);margin:8px 0 14px}
+.det .acts{grid-column:1/-1}
+.x{position:absolute;inset-inline-end:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer}
+@media(max-width:760px){.hero{height:auto;min-height:0}.stage{position:relative;height:430px}.hinfo{position:relative;inset:auto;transform:none;width:auto;padding:40px 16px 110px;margin-top:-60px;background:linear-gradient(rgba(14,12,12,0),var(--black) 50px)}.ctl{bottom:28px}.det{grid-template-columns:1fr}.det img{width:120px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wheel{transition:none}.hinfo .anim{animation:none}}
+
+.poster{background:linear-gradient(180deg,var(--deep),#e2457f 55%,var(--pink));text-align:center;overflow:hidden}
+.poster .duo{position:absolute;inset:50% auto auto 50%;width:min(1100px,120%);transform:translate(-50%,-50%);opacity:.16;filter:brightness(1.6)}
+.poster .big{position:relative;font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.95;font-size:clamp(64px,13vw,180px);margin:0}
+.poster .n{display:block;font-family:Lobster,cursive;text-transform:none;color:var(--green);font-size:1.15em;line-height:.8;margin:-.12em 0 -.08em;transform:rotate(-6deg)}
+.poster .sub{position:relative;font-family:Anton,Impact,sans-serif;font-size:clamp(28px,4.5vw,56px);text-transform:uppercase;margin:24px 0 0;line-height:1.05}
+.poster .sub b{color:var(--deep);font-weight:400}
+
+
+.menu{background:var(--pink);color:var(--black)}
+.menu .kicker{color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;margin-top:40px}
+.card{background:var(--black);color:#fff;border-radius:18px;overflow:hidden}
+.card img{aspect-ratio:1;object-fit:cover;width:100%}
+.card div{padding:16px 18px 20px}
+.card h3{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;color:var(--pink)}
+.card p{margin:4px 0 0;color:var(--mute)}
+.note{font-size:14px;margin-top:18px}
+
+.box{background:#030708;padding-bottom:0;padding-top:clamp(24px,3vw,40px)}
+.box h2{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-weight:900;color:var(--pink);text-align:center;font-size:clamp(34px,6vw,72px)}
+.box img{margin:24px auto 0;width:min(100%,1200px)}
+
+.reviews{background:#fff;color:var(--black)}
+.reviews .wrap{display:block}
+.rhead{display:flex;align-items:center;gap:clamp(16px,3vw,36px);margin-bottom:32px}
+.rhead img{width:clamp(96px,14vw,180px);flex:none}
+.rnote{margin:10px 0 0;color:#5c0727;font-size:15px}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.rev{background:#fff4f8;border:2px solid var(--pink);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;margin:0}
+.rev .st{color:#e2a400;font-size:20px;letter-spacing:2px}
+.rev blockquote{margin:0;font-size:17px;line-height:1.5;flex:1}
+.rev figcaption{font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rev figcaption span{font-weight:400;color:#7a5566;font-size:14px}
+
+.order{background:var(--ink2)}
+.order .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.plats{display:grid;gap:14px}
+.plat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-radius:16px;background:var(--black);text-decoration:none;min-height:72px}
+.plat strong{font-size:20px}
+.plat small{color:var(--mute);font-size:14px}
+a.plat:hover{outline:2px solid var(--pink)}
+@media(max-width:760px){.order .wrap{grid-template-columns:1fr}}
+
+.visit{background:var(--pink);color:var(--black)}
+.visit .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+@media(min-width:900px){.visit .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 60px}}
+.visit .big{font-family:Anton,Impact,sans-serif;font-size:clamp(30px,4vw,46px);line-height:1.05;text-transform:uppercase;margin:6px 0 12px;display:block;text-decoration:none}
+.visit .lab{font-weight:700;color:var(--deep);margin:0}
+footer{background:var(--black);padding:36px max(5vw,16px);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;color:var(--mute);font-size:14px}
+
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:32px 0}
+.strip img{aspect-ratio:1;object-fit:contain;width:100%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.board{background:var(--black);color:#fff;border-radius:20px;padding:26px}
+.board.wide{grid-column:1/-1}
+.board h3{margin:0 0 12px;font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(22px,2.6vw,30px);color:var(--pink);text-transform:uppercase}
+.sizes{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.sizes span{border:2px solid var(--pink);border-radius:14px;padding:6px 14px;font-size:14px;color:var(--mute)}
+.sizes b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;color:#fff;line-height:1.1}
+.pies{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 32px}
+.pies strong,.rows strong{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;letter-spacing:.01em}
+.pies span,.rows span{display:block;color:var(--mute);font-size:15px}
+.rows{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.rows li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;border-bottom:1px dashed rgba(246,139,181,.35);padding-bottom:10px}
+.rows em{font-style:normal;font-family:Anton,Impact,sans-serif;font-size:24px;color:var(--pink);white-space:nowrap}
+.new{background:var(--pink);color:var(--black);border-radius:6px;font-size:12px;font-weight:700;padding:1px 7px;margin-inline-start:6px;vertical-align:middle;font-family:Inter,sans-serif}
+.sm{font-size:15px;color:var(--mute);margin:0 0 10px}
+.sm strong{color:var(--pink)}
+.deal{background:var(--black)}
+.deal .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.duo2{position:relative;width:min(100%,460px);aspect-ratio:1;justify-self:center}.duo2 img{position:absolute;width:68%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}.duo2 img:first-child{left:0;top:0}.duo2 img:nth-child(2){right:0;bottom:0}.duo2 span{position:absolute;right:4%;top:6%;background:var(--pink);color:var(--black);font-family:Anton,Impact,sans-serif;font-size:28px;border-radius:999px;padding:14px 18px;transform:rotate(8deg)}
+.deal .cm{color:var(--pink);white-space:nowrap}
+.deal .price{color:var(--pink);font-size:1.6em}
+.deal .he{font-size:22px;font-weight:700;color:var(--pink)}
+.deal p{font-size:17px;color:var(--mute)}
+@media(max-width:760px){.deal .wrap{grid-template-columns:1fr}.duo2{width:min(100%,320px)}}
+:lang(he) h1,:lang(he) h2,:lang(he) .big,:lang(he) .sub,:lang(he) .pies strong,:lang(he) .rows strong,:lang(he) .board h3,:lang(he) .card h3{font-family:Rubik,Arial,sans-serif;font-weight:900;letter-spacing:0}
+:lang(he) body{font-family:Rubik,Inter,sans-serif}
+html[dir=rtl] .ctl{left:auto;right:max(5vw,16px)}
+:lang(he) .hinfo h1{font-family:Rubik,Arial,sans-serif;font-weight:900}
+.sizes span{direction:ltr;unicode-bidi:isolate}
+.price,.sizes b,.rows em{unicode-bidi:isolate}
+.poster .slogan{font-family:Archivo,"Arial Black",sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(52px,10vw,150px);line-height:.95}
+.badge{display:inline-block;background:var(--pink);color:var(--black);font-weight:800;font-size:clamp(18px,2.2vw,24px);padding:10px 22px;border-radius:999px;margin:8px 0 0}
+.score{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;font-weight:700}
+.score b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:56px;line-height:1;color:var(--deep)}
+.score .st{color:#e2a400;font-size:24px;letter-spacing:2px}
+
+.brand{display:flex;align-items:center;gap:14px}
+.kz{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--mute);line-height:1.15}
+.kz img{width:40px;height:40px;object-fit:contain;border-radius:50%;border:1.5px solid rgba(246,139,181,.55);padding:3px;background:var(--olive)}
+.kz b{display:block;font-size:12px;color:#fff;font-weight:700;white-space:nowrap}.kz small{display:block;font-size:11px;color:var(--pink);font-weight:700;white-space:nowrap}
+@media(max-width:760px){.kz img{width:34px;height:34px}.kz b{font-size:11px}.kz small{font-size:10px}.brand{gap:10px}}
+@media(max-width:400px){.kz b{display:none}}
+.deal .wrap{display:block}
+.promos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:18px}
+.promo{display:grid;grid-template-columns:1fr;gap:14px;align-content:start;background:#1a1516;border-radius:24px;padding:26px}
+.promo h2{font-size:clamp(28px,3vw,42px)}
+.promo .pname{font-family:Lobster,cursive;color:var(--pink);font-size:24px;margin:0 0 4px}
+.promo p{font-size:16px}
+.promo .duo2{width:min(100%,250px)}.duo2.tray img{width:92%;top:16%;left:0}.promo .duo2.tray img.can{right:0;bottom:6%}
+.duo2.one img{width:84%;left:0;top:6%}
+.promo .duo2 img.can{position:absolute;left:auto;top:auto;right:2%;bottom:2%;width:22%;height:auto;filter:drop-shadow(0 20px 24px rgba(0,0,0,.55))}
+.promo .duo2 img.bottle{position:absolute;left:auto;bottom:auto;right:-2%;top:22%;width:15%;height:auto;z-index:2;filter:drop-shadow(0 20px 24px rgba(0,0,0,.55))}
+@media(max-width:1000px){.promos{grid-template-columns:1fr}}
+@media(max-width:560px){.promo{grid-template-columns:1fr}.promo .duo2{width:min(100%,260px)}}
+.dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(14,12,12,.92);backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.55);border:1px solid rgba(246,139,181,.3);width:max-content;max-width:calc(100vw - 20px)}
+.dock a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:700;white-space:nowrap;color:#fff}
+.dock svg{width:22px;height:22px}
+.dock .wa{background:#25d366;color:#06301a}
+.dock .wo{background:#009de0;color:#fff}.dock .wo span{font-weight:600;opacity:.9}
+.dock .ph{background:var(--pink);color:var(--black)}
+@media(max-width:520px){.dock{gap:6px;padding:6px;width:calc(100vw - 20px)}.dock a{flex:1;justify-content:center;padding:0 10px;font-size:14px}.dock .wo span{display:none}.dock .wa span{display:none}}
+body{padding-bottom:84px}
+.dock .cl{display:none}
+@media(max-width:520px){.dock a{min-width:0;gap:6px}.dock .ph bdi{display:none}.dock .cl{display:inline}}
+@media(max-width:440px){nav{gap:10px;padding:12px 12px}.logo{width:100px}.langs button{min-width:36px;min-height:34px;font-size:13px}.kz{gap:6px}.kz img{width:30px;height:30px}.kz small{font-size:9.5px;white-space:normal;max-width:9ch}}
+.build{background:linear-gradient(#0e0c0c,#1b1014)}
+.build h2{margin-bottom:26px}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.bboard{aspect-ratio:1;max-width:520px;margin:auto;border-radius:50%;padding:7%;background:radial-gradient(circle,rgba(0,0,0,0) 58%,rgba(60,0,25,.35) 71%),repeating-linear-gradient(90deg,#f4b6cd 0 44px,#e39ab7 44px 47px);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 12px #cf7a9d}
+#bpz{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 22px rgba(60,0,25,.45))}
+#bpz .pz{transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform-origin:200px 200px}
+#bpz .drop{animation:drop .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) scale(1.5)}}
+#bpz .sauce{transition:fill .4s}
+#bpz .rb{transition:opacity .5s .3s}#bpz .ws{opacity:0;clip-path:circle(0% at 50% 50%);transition:clip-path .8s cubic-bezier(.4,0,.2,1),opacity .2s}#bpz .ws.on{opacity:1;clip-path:circle(75% at 50% 50%)}
+.bsize{display:flex;gap:10px;margin-bottom:18px}
+.bsize button{flex:1;border:2px solid rgba(246,139,181,.4);background:transparent;color:#fff;border-radius:16px;padding:10px 6px;cursor:pointer;font:700 16px Inter,Rubik,sans-serif}
+.bsize button small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.bsize button[aria-checked=true]{background:var(--pink);border-color:var(--pink);color:var(--black)}.bsize button[aria-checked=true] small{color:var(--black)}
+.btabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btabs button{border:0;border-radius:999px;padding:8px 16px;background:rgba(255,255,255,.08);color:var(--mute);font:700 14px Inter,Rubik,sans-serif;cursor:pointer;min-height:40px}
+.btabs button[aria-selected=true]{background:#fff;color:var(--black)}
+.btabs i{font-style:normal;background:var(--deep);color:#fff;border-radius:999px;padding:0 7px;margin-inline-start:6px;font-size:12px}
+.bchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;min-height:120px;align-content:start}
+.bchip{position:relative;border:2px solid transparent;background:rgba(255,255,255,.06);border-radius:16px;padding:10px 6px 8px;color:#fff;cursor:pointer;font:600 13px Inter,Rubik,sans-serif;display:grid;justify-items:center;gap:4px}
+.bchip svg{width:46px;height:46px}
+.bside{display:flex;gap:6px;margin:0 0 10px;justify-content:center}
+.bside[hidden]{display:none}
+.bside button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:2px solid rgba(255,255,255,.15);background:transparent;color:#fff;border-radius:999px;padding:7px 8px;font:600 13px Inter,Rubik,sans-serif;cursor:pointer}
+.bside button[aria-checked=true]{border-color:var(--pink);background:rgba(246,139,181,.18)}
+.bside svg{width:18px;height:18px;flex:none}
+.bchip .hf{position:absolute;top:6px;inset-inline-start:8px;width:20px;height:20px}
+.bchip .hf svg{width:20px;height:20px;color:var(--pink)}
+#bpz .div{stroke:#fff;stroke-width:2.5;stroke-dasharray:7 7;opacity:.85}
+.bchip small{color:var(--pink);font-weight:700}
+.bchip[aria-pressed=true]{border-color:var(--pink);background:rgba(246,139,181,.14)}
+.bchip[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;inset-inline-end:8px;background:var(--pink);color:var(--black);border-radius:50%;width:20px;height:20px;font-size:12px;display:grid;place-items:center}
+.bbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px dashed rgba(246,139,181,.35)}
+.bbar small{display:block;color:var(--mute);font-size:13px}
+.bbar b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:44px;color:var(--pink);line-height:1}
+.bbar .btn{margin-inline-start:auto}
+.bcart{margin-top:40px;background:#1a1516;border-radius:24px;padding:clamp(18px,3vw,30px)}
+.bcart h3{margin:0 0 12px;font-family:Anton,Rubik,Impact,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase}
+.bcart ol{margin:0;padding-inline-start:20px;display:grid;gap:10px}
+.bcart li span{color:var(--mute)}
+.bmenu{margin:22px 0 0;text-align:center}.bmenu a{color:var(--pink);font-weight:700}.bcart p{color:var(--mute)}
+.bcart li button{background:none;border:0;color:var(--pink);cursor:pointer;text-decoration:underline;font:600 13px Inter,Rubik,sans-serif;margin-inline-start:8px}
+.btot{display:flex;justify-content:space-between;font-weight:700;font-size:20px;margin:16px 0;padding-top:12px;border-top:1px dashed rgba(246,139,181,.35)}
+.btot b{color:var(--pink)}
+#bform{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#bform label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+#bform input{min-height:46px;border-radius:12px;border:1px solid rgba(246,139,181,.4);background:#0e0c0c;color:#fff;padding:0 12px;font:16px Inter,Rubik,sans-serif;color-scheme:dark}
+#bform .wide{grid-column:1/-1}
+.bfine{font-size:13px;color:var(--mute);margin:0}
+#bform .btn.wa{background:#25d366;color:#06301a;justify-content:center}
+@media(max-width:860px){.bgrid{grid-template-columns:1fr}.bboard{max-width:340px}}
+@media(max-width:520px){#bform{grid-template-columns:1fr}.bbar .btn{width:100%;justify-content:center}}
+
+.kbadge{position:absolute;z-index:4;top:22px;inset-inline-start:max(5vw,16px);display:flex;align-items:center;gap:14px;text-decoration:none;background:rgba(20,16,17,.82);backdrop-filter:blur(6px);border:1.5px solid rgba(246,139,181,.45);border-radius:999px;padding:8px 22px 8px 8px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+html[dir=rtl] .kbadge{padding:8px 8px 8px 22px}
+.kseal{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#36402c,#1f2619);border:3px solid var(--pink);box-shadow:inset 0 0 0 4px #1f2619,inset 0 0 0 5px rgba(255,255,255,.35);display:grid;place-items:center;overflow:hidden;flex:none}
+.kseal img{width:84%;height:auto}
+.ktx{display:grid;line-height:1.2}.ktx b{font-size:17px;font-weight:800}.ktx small{font-size:14px;color:var(--mute)}.ktx em{font-style:normal;margin-top:6px;justify-self:start;background:var(--pink);color:var(--black);font-weight:800;font-size:13px;border-radius:999px;padding:2px 10px}
+@media(max-width:760px){.kbadge{top:12px;inset-inline-start:12px;gap:10px;padding:6px 14px 6px 6px}html[dir=rtl] .kbadge{padding:6px 6px 6px 14px}.kseal{width:70px;height:70px}.ktx b{font-size:14px}.ktx small{font-size:12px}.ktx em{font-size:11.5px}}
+.kz img{width:46px;height:46px;background:#1f2619;border:2px solid var(--pink);padding:5px}
+.certd{width:min(94vw,640px)}.cbody{padding:24px;max-height:86vh;overflow:auto}.cbody h3{margin:0 40px 6px 0;font-family:Anton,Rubik,Impact,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase}html[dir=rtl] .cbody h3{margin:0 0 6px 40px;font-family:Rubik,sans-serif;font-weight:900}.cbody p{color:var(--mute);margin:0 0 14px}.cbody img{width:100%;border-radius:12px;display:block}
+.certd .x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
+.pays{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pays span{border:2px solid currentColor;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.duo2.trio img{width:56%}.duo2.trio img:nth-child(2){left:auto;right:0;top:10%;bottom:auto}.duo2.trio img:nth-child(3){left:20%;top:auto;bottom:0}
+.wn{font-size:13px;color:var(--mute);margin:10px 0 0;opacity:.85;max-width:44ch}
+.alg{max-width:72ch;margin:28px auto 0;text-align:center;font-size:15px;background:rgba(14,12,12,.08);border-radius:14px;padding:12px 16px}
+.btn.wolt{background:#009de0;color:#fff}.btn.wolt:hover{background:#3db5ea}
+.promo .btn{margin:6px 6px 0 0}
+.wtip{position:relative}
+.wtip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);top:auto;transform:translateX(-50%) translateY(4px);width:max-content;max-width:260px;white-space:normal;background:#fff;color:#0e0c0c;font:600 13px/1.35 Inter,Rubik,sans-serif;padding:8px 12px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:40;text-align:center}
+.wtip:hover::after,.wtip:focus-visible::after{opacity:1;transform:translateX(-50%)}
+nav .wtip::after{bottom:auto;top:calc(100% + 10px)}
+.fcart{position:fixed;inset-inline-end:16px;bottom:96px;z-index:21;display:flex;align-items:center;gap:10px;background:var(--pink);color:var(--black);font-weight:800;border-radius:999px;padding:12px 18px;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.fcart,.fcart[hidden],#bcart{display:none!important}.fcart svg{width:22px;height:22px}
+.fcart b{background:var(--black);color:var(--pink);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px;padding:0 6px}
+.pick{background:rgba(246,139,181,.15);border:1.5px solid var(--pink);border-radius:14px;padding:10px 14px;color:#fff!important;font-weight:600;font-size:15px;margin:10px 0 16px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand"><a class="logo" href="#top"><span>Pizzélia</span></a><a class="kz" href="#visit" title="Badatz Mehadrin · Rav Avraham Rubin"><img src="img/seal-hd.png" alt="Badatz Mehadrin"><span><b data-t="kzA"></b><small data-t="kzB"></small></span></a></div>
+  <div class="links"><a href="#menu" data-t="nMenu"></a><a href="#deals" data-t="nDeals"></a><a href="#reviews" data-t="nReviews"></a><a href="#visit" data-t="nVisit"></a></div>
+  <div class="langs" role="group" aria-label="Language"><button data-l="en" lang="en">EN</button><button data-l="fr" lang="fr">FR</button><button data-l="he" lang="he">עב</button></div>
+  <a class="btn cta" href="tel:+972587903939" data-t="pickBtn"></a>
+  <a class="btn cta" href="https://wolt.com/en/isr/jerusalem/restaurant/pizzelia-je" target="_blank" rel="noopener" data-t="woltO"></a>
+</nav>
+
+<header class="hero" id="top">
+  <a class="kbadge" href="img/certificat.jpg" id="kbtn"><span class="kseal"><img src="img/seal-hd.png" alt="בד״ץ מהדרין · הרב אברהם רובין"></span><span class="ktx"><b data-t="kbA"></b><small data-t="kbB"></small><em data-t="kzB"></em></span></a>
+  <div class="stage" id="stage"><div class="wheel" id="wheel"></div></div>
+  <div class="hinfo" id="hinfo" aria-live="polite"></div>
+  <div class="ctl" dir="ltr"><button id="prev" aria-label="Previous">←</button><span id="count">01 / 09</span><button id="next" aria-label="Next">→</button></div>
+</header>
+<dialog id="det" aria-labelledby="detT"></dialog>
+<dialog id="certd" class="certd" aria-labelledby="certT"><button class="x" data-t-aria="close" aria-label="✕">✕</button><div class="cbody"><h3 id="certT" data-t="cT"></h3><p data-t="cP"></p><img src="img/certificat.jpg" alt="" loading="lazy"></div></dialog>
+
+<section class="deal band" id="deals">
+  <div class="wrap">
+    <p class="kicker" data-t="dK"></p>
+    <div class="promos">
+      <article class="promo">
+        <div class="duo2 one" aria-hidden="true"><img src="img/rosemary.webp" alt=""><img class="can" src="img/coke-can.webp" alt=""><span data-t="cm28"></span></div>
+        <div><p class="pname">Delicious Duo</p><h2 data-t="d2H"></h2><p data-t="d2P"></p><a class="btn" href="https://wolt.com/en/isr/jerusalem/restaurant/pizzelia-je" target="_blank" rel="noopener" data-t="woltO"></a><a class="btn" href="tel:+972587903939" data-t="pickBtn"></a></div>
+      </article>
+      <article class="promo">
+        <div class="duo2" aria-hidden="true"><img src="img/margherita.webp" alt=""><img src="img/salmon.webp" alt=""><img class="bottle" src="img/coke-bottle.webp" alt=""><span data-t="cm38"></span></div>
+        <div><p class="pname">Double Trouble</p><h2 data-t="dH"></h2><p data-t="dP"></p><a class="btn" href="https://wolt.com/en/isr/jerusalem/restaurant/pizzelia-je" target="_blank" rel="noopener" data-t="woltO"></a><a class="btn" href="tel:+972587903939" data-t="pickBtn"></a></div>
+      </article>
+      <article class="promo">
+        <div class="duo2 trio" aria-hidden="true"><img src="img/margherita.webp" alt=""><img src="img/walnut.webp" alt=""><img src="img/red.webp" alt=""><span data-t="cm45"></span></div>
+        <div><p class="pname">Triple Treat</p><h2 data-t="d4H"></h2><p data-t="d4P"></p><a class="btn" href="tel:+972587903939" data-t="pickBtn"></a></div>
+      </article>
+      <article class="promo">
+        <div class="duo2 one tray" aria-hidden="true"><img src="img/penne.webp" alt=""><img class="can" src="img/coke-can.webp" alt=""></div>
+        <div><p class="pname" data-t="d3K"></p><h2 data-t="d3H"></h2><p data-t="d3P"></p><a class="btn" href="tel:+972587903939" data-t="pickBtn"></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="build band" id="build">
+  <div class="wrap">
+    <p class="kicker" data-b="k"></p>
+    <h2 data-b="h"></h2>
+    <div class="bgrid">
+      <div class="bview">
+        <div class="bboard"><svg id="bpz" viewBox="0 0 400 400" role="img" aria-label="Pizza"></svg></div>
+      </div>
+      <div class="bpanel">
+        <div class="bsize" role="radiogroup" id="bsize"></div>
+        <div class="btabs" role="tablist" id="btabs"></div>
+        <div class="bside" role="radiogroup" id="bside" dir="ltr"></div>
+        <div class="bchips" id="bchips"></div>
+        <div class="bbar">
+          <div><small data-b="est"></small><b id="btotal" dir="ltr">30₪</b></div>
+          <button class="linkbtn" id="breset" data-b="reset"></button>
+          <a class="btn" href="tel:+972587903939" data-t="pickBtn"></a>
+        </div>
+      </div>
+    </div>
+    <div class="bcart" id="bcart" hidden>
+      <h3 data-b="added"></h3>
+      <p id="bcount"></p><p class="pick" data-b="pick"></p>
+      <div class="acts"><a class="btn" href="commande.html#cart" data-b="seeCart"></a><a class="btn line" href="commande.html" data-b="fullMenu"></a></div>
+    </div>
+    <p class="bmenu"><a href="#menu" data-b="fullMenu2"></a></p>
+  </div>
+</section>
+
+<section class="poster band">
+  <img class="duo" src="img/duo.png" alt="">
+  <p class="big slogan" lang="en" dir="ltr">Slice,<br>slice,<br>baby!</p>
+</section>
+
+<section class="menu band" id="menu">
+  <div class="wrap">
+    <p class="kicker" data-t="mK"></p>
+    <h2 data-t="mH"></h2>
+    <div class="strip" id="strip"></div>
+    <div class="boards">
+      <div class="board wide">
+        <h3 data-t="piesH"></h3>
+        <div class="sizes" data-sz="45,75,90"></div>
+        <ul class="pies" id="pies"></ul>
+      </div>
+      <div class="board">
+        <h3 data-t="ownH"></h3>
+        <p class="sm" data-t="base"></p>
+        <div class="sizes" data-sz="30,55,70"></div>
+        <p class="sm" data-t="t5"></p>
+        <p class="sm" data-t="t10"></p>
+      </div>
+      <div class="board"><h3 data-t="comboH"></h3><ul class="rows" id="combos"></ul></div>
+      <div class="board"><h3 data-t="mealsH"></h3><ul class="rows" id="meals"></ul><p class="sm" data-t="pastaT"></p></div>
+      <div class="board"><h3 data-t="drinksH"></h3><ul class="rows" id="drinks"></ul></div>
+    </div>
+    <p class="alg" data-t="alg"></p>
+    <p style="text-align:center;margin:30px 0 0"><a class="btn" href="tel:+972587903939" data-t="pickBtn"></a></p>
+  </div>
+</section>
+
+<section class="box band">
+  <img src="img/box.jpg" alt="Pizzélia" loading="lazy">
+</section>
+
+<section class="reviews band" id="reviews">
+  <div class="wrap">
+    <div class="rhead">
+      <img src="img/mascot.png" alt="" loading="lazy">
+      <div>
+        <p class="kicker" data-t="rK"></p>
+        <h2 data-t="nReviews"></h2>
+        <p class="score"><b>4.9</b><span class="st">★★★★★</span><span data-t="rCount"></span></p>
+        <p class="rnote" data-t="rNote"></p><p class="rnote" data-t="rDate" style="font-size:13px;opacity:.8"></p>
+      </div>
+    </div>
+    <div class="revs" id="revs"></div>
+    <p style="margin-top:28px"><a class="btn" href="https://maps.app.goo.gl/XpCUdz1MV8suaqtp9" data-t="rBtn"></a></p>
+  </div>
+</section>
+
+<section class="order band" id="order">
+  <div class="wrap">
+    <div>
+      <p class="kicker" data-t="oK"></p>
+      <h2 data-t="oH"></h2>
+      <p style="color:var(--mute);max-width:44ch;font-size:17px" data-t="oP"></p>
+    </div>
+    <div class="plats">
+      <a class="plat" href="https://wolt.com/en/isr/jerusalem/restaurant/pizzelia-je" target="_blank" rel="noopener"><span><strong>Wolt</strong><br><small data-t="wolt"></small></span><span class="btn" data-t="oBtn"></span></a>
+      
+      <a class="plat" href="https://www.instagram.com/pizzelia_jerusalem/"><span><strong>Instagram</strong><br><small>@pizzelia_jerusalem</small></span><span class="btn" data-t="follow"></span></a>
+      <a class="plat" href="tel:+972587903939"><span><strong data-t="callT"></strong><br><small><bdi>058-790-3939</bdi></small></span><span class="btn" data-t="call"></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="visit band" id="visit">
+  <div class="wrap">
+    <div><p class="lab" data-t="aLab"></p><a class="big" href="https://maps.app.goo.gl/XpCUdz1MV8suaqtp9" data-t="addr"></a><a class="btn line" href="https://maps.app.goo.gl/XpCUdz1MV8suaqtp9" data-t="maps"></a></div>
+    <div><p class="lab" data-t="pLab"></p><a class="big" href="tel:+972587903939"><bdi>058-790-3939</bdi></a><a href="mailto:info@pizzelia.co" style="font-weight:600">info@pizzelia.co</a></div>
+    <div><p class="lab" data-t="hLab"></p><span class="big" data-t="hours"></span><p style="margin:0;font-weight:600" data-t="shabbat"></p></div>
+    <div><p class="lab" data-t="payLab"></p><div class="pays"><span data-t="pCash"></span><span data-t="pCard"></span><span>Cibus</span><span lang="he">תן ביס · 10bis</span></div></div>
+  </div>
+</section>
+
+<footer>
+  <a class="logo" href="#top"><span>Pizzélia</span></a>
+  <span data-t="fK"></span>
+  <a href="https://www.instagram.com/pizzelia_jerusalem/">@pizzelia_jerusalem</a>
+  <span>pizzelia.co</span>
+  <a href="legal.html#access" data-t="lAcc"></a>
+  <a href="legal.html#privacy" data-t="lPriv"></a>
+  <span lang="he">בס״ד</span>
+</footer>
+<a class="fcart" id="fcart" href="commande.html#cart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2M9 20.5h.01M17 20.5h.01"/></svg><span></span><b></b></a>
+<div class="dock" role="navigation" aria-label="Contact">
+  <a href="https://wa.me/972587732790" target="_blank" rel="noopener" class="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
+  <a href="https://wolt.com/en/isr/jerusalem/restaurant/pizzelia-je" target="_blank" rel="noopener" class="wo"><b>Wolt</b><span data-t="oBtn"></span></a>
+  <a href="tel:+972587903939" class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><bdi>058-790-3939</bdi><span class="cl" data-t="call"></span></a>
+</div>
+
+<script>
+{
+const T={
+en:{payLab:'Payment in store',pCash:'Cash',pCard:'Credit card',cT:'Kashrut certificate',cP:'Badatz Mehadrin, under Rav Avraham Rubin. Mehadrin dairy, all year round except Passover. Valid until Rosh Chodesh Adar 5787.',kbA:'Badatz Mehadrin',kbB:'Rav Avraham Rubin',d3K:'Pasta combo',d3H:'Baked pasta + a drink<br><span class="price">51₪</span>',d3P:'Our oven baked pasta and a drink, for 51₪.',d3B:'Order for takeaway',tkT:'Takeaway order',tkS:'The whole menu, sent to us on WhatsApp or by SMS',tkBtn:'Order the menu for takeaway →',cyo:'Build your own ↗',kzA:'Badatz Mehadrin · Rav Rubin',kzB:'Pizza Hamotzi',nDeals:'Deals',cm28:'28 cm',cm45:'45 cm',d4H:'3 XL pizzas <span class="cm">(45 cm)</span> + 1 topping on each<br><span class="price">200₪</span>',d4P:'Three extra large 45 cm pizzas, each with one topping of your choice, for 200₪.',d2H:'1 small pizza <span class="cm">(28 cm)</span> + a can<br><span class="price">34₪</span>',d2P:'A small 28 cm pizza and a can, for 34₪.',nMenu:'Menu',det:'Ingredients &amp; details',from:'from',close:'Close',woltO:'Order on Wolt',rDate:'Rating, number of reviews and reviews shown as recorded on Google on 20 December 2026; they may have changed since.',pickBtn:'Call to order · 058-790-3939',lAcc:'Accessibility statement',lPriv:'Privacy policy',alg:'<strong>Allergens:</strong> our pizza dough and our pasta contain gluten, and everything is prepared in a dairy kitchen. Some dishes contain egg, fish (tuna, salmon) or walnuts (Goat ’n Honey pizza). Allergy? Ask us before ordering.',woltN:'Ordering on Wolt may come with an extra cost compared to the prices shown on this site.',nKosher:'Kashrut',nReviews:'Reviews',nVisit:'Find us',order:'Order now',kicker:'Kosher pizzeria · Jerusalem',full:'Full menu',
+
+kH:'Under strict kosher supervision',kP:'Badatz Mehadrin, under the supervision of Rav Avraham Rubin.',hamotzi:'Our pizza is Hamotzi',
+mK:'From our oven',mH:'The menu',piesH:'Specialty pies',ownH:'Create your own',base:'Tomato sauce or white sauce base',
+t5:'<strong>5₪ each:</strong> mushrooms, olives, onions, green peppers, red peppers, tomatoes, corn, pineapple',t10:'<strong>10₪ each:</strong> tuna, smoked salmon, camembert, goat cheese, Bulgarian cheese',
+comboH:'Combo club',mealsH:'Meals &amp; more',pastaT:'Pasta toppings 10₪ each: mushrooms, 3 cheeses, tuna, smoked salmon',drinksH:'Drinks',cm:'cm',cm38:'38 cm',
+dK:'Our deals',dH:'2 large pizzas <span class="cm">(38 cm)</span> + a large drink<br><span class="price">100₪</span>',dP:'Two large 38 cm pizzas and a large drink, for 100₪. Not combinable with other offers.',dBtn:'Call to order ·',
+rK:'What our guests say',rCount:'105 reviews on Google',rNote:'Reviews from Google Maps. They were written in French; the English text is our translation.',trFr:'translated from French',rBtn:'See our reviews on Google',
+oK:'Hungry?',oH:'Order for delivery',oP:'Order on your favourite app, call us directly, or follow us on Instagram.',wolt:'Rated 8.4/10 by 50 customers on Wolt (as of 20 Dec 2026)',oBtn:'Order',soonS:'Link coming soon',soon:'Soon',follow:'Follow',callT:'Call us',call:'Call',
+aLab:'Address',addr:'Hess St 3, Jerusalem',maps:'Open in Maps',pLab:'Phone &amp; email',hLab:'Opening hours',hours:'Sun–Thu 11:30–22<br>Sat 19–23',shabbat:'Friday: closed',fK:'Kosher · Badatz Mehadrin, Rav Avraham Rubin · Pizza Hamotzi',newL:'New'},
+fr:{payLab:'Paiement sur place',pCash:'Espèces',pCard:'Carte bancaire',cT:'Certificat de cacheroute',cP:'Badatz Mehadrin, sous la supervision du Rav Avraham Rubin. Mehadrin laitier, toute l’année sauf Pessa’h. Valable jusqu’à Roch ’Hodech Adar 5787.',kbA:'Badatz Mehadrin',kbB:'Rav Avraham Rubin',d3K:'Combo gratin',d3H:'Gratin de pâtes + une boisson<br><span class="price">51₪</span>',d3P:'Nos pâtes gratinées au four et une boisson pour 51₪.',d3B:'Commander à emporter',tkT:'Commande à emporter',tkS:'Tout le menu, envoyé sur WhatsApp ou par SMS',tkBtn:'Commander le menu à emporter →',cyo:'Composer la mienne ↗',kzA:'Badatz Mehadrin · Rav Rubin',kzB:'Pizza Hamotsi',nDeals:'Promos',cm28:'28 cm',cm45:'45 cm',d4H:'3 pizzas XL <span class="cm">(45 cm)</span> + 1 garniture sur chacune<br><span class="price">200₪</span>',d4P:'Trois très grandes pizzas de 45 cm, chacune avec une garniture au choix, pour 200₪.',d2H:'1 petite pizza <span class="cm">(28 cm)</span> + une canette<br><span class="price">34₪</span>',d2P:'Une petite pizza de 28 cm et une canette pour 34₪.',nMenu:'Menu',det:'Ingrédients &amp; détails',from:'dès',close:'Fermer',woltO:'Commander sur Wolt',rDate:'Note, nombre d’avis et avis affichés tels que relevés sur Google le 20 décembre 2026 ; ils ont pu évoluer depuis.',pickBtn:'Commander par téléphone · 058-790-3939',lAcc:'Déclaration d’accessibilité',lPriv:'Politique de confidentialité',alg:'<strong>Allergènes :</strong> notre pâte à pizza et nos pâtes contiennent du gluten, et tout est préparé dans une cuisine lactée. Certains plats contiennent de l’œuf, du poisson (thon, saumon) ou des noix (pizza Chèvre-miel). Allergie ? Demandez-nous avant de commander.',woltN:'Commander sur Wolt peut entraîner un surcoût par rapport aux prix affichés sur le site.',nKosher:'Cacheroute',nReviews:'Avis',nVisit:'Nous trouver',order:'Commander',kicker:'Pizzeria casher · Jérusalem',full:'Voir le menu',
+
+kH:'Sous stricte surveillance casher',kP:'Badatz Mehadrin, sous la supervision du Rav Avraham Rubin.',hamotzi:'Notre pizza est Hamotsi',
+mK:'Tout droit sorti du four',mH:'Le menu',piesH:'Nos pizzas signature',ownH:'Composez la vôtre',base:'Base sauce tomate ou sauce blanche',
+t5:'<strong>5₪ l’unité :</strong> champignons, olives, oignons, poivrons verts, poivrons rouges, tomates, maïs, ananas',t10:'<strong>10₪ l’unité :</strong> thon, saumon fumé, camembert, chèvre, bulgarit',
+comboH:'Les formules',mealsH:'Plats &amp; plus',pastaT:'Suppléments pâtes 10₪ l’unité : champignons, 3 fromages, thon, saumon fumé',drinksH:'Boissons',cm:'cm',cm38:'38 cm',
+dK:'Nos promotions',dH:'2 grandes pizzas <span class="cm">(38 cm)</span> + une grande boisson<br><span class="price">100₪</span>',dP:'Deux grandes pizzas de 38 cm et une grande boisson pour 100₪. Non cumulable avec d’autres offres.',dBtn:'Commander par téléphone ·',
+rK:'Ce que disent nos clients',rCount:'105 avis sur Google',rNote:'Avis publiés sur Google Maps, reproduits mot pour mot.',trFr:'',rBtn:'Voir nos avis sur Google',
+oK:'Une petite faim ?',oH:'Commander en livraison',oP:'Commandez sur votre appli préférée, appelez-nous ou suivez-nous sur Instagram.',wolt:'Noté 8,4/10 par 50 clients sur Wolt (au 20 décembre 2026)',oBtn:'Commander',soonS:'Lien bientôt disponible',soon:'Bientôt',follow:'Suivre',callT:'Appelez-nous',call:'Appeler',
+aLab:'Adresse',addr:'3 rue Hess, Jérusalem',maps:'Ouvrir dans Maps',pLab:'Téléphone &amp; e-mail',hLab:'Horaires',hours:'Dim–jeu 11h30–22h<br>Sam 19h–23h',shabbat:'Vendredi : fermé',fK:'Casher · Badatz Mehadrin, Rav Avraham Rubin · Pizza Hamotsi',newL:'Nouveau'},
+he:{payLab:'אמצעי תשלום במקום',pCash:'מזומן',pCard:'כרטיס אשראי',cT:'תעודת כשרות',cP:'בד״ץ מהדרין, בהשגחת הרב אברהם רובין. למהדרין חלבי, לכל ימות השנה למעט פסח. בתוקף עד ר״ח אדר התשפ״ז.',kbA:'בד״ץ מהדרין',kbB:'הרב אברהם רובין',d3K:'קומבו פסטה',d3H:'פסטה מוקרמת + שתייה<br><span class="price">51₪</span>',d3P:'הפסטה המוקרמת שלנו ושתייה ב־51₪.',d3B:'להזמנה לאיסוף עצמי',tkT:'הזמנה לאיסוף עצמי',tkS:'כל התפריט, נשלח אלינו בוואטסאפ או ב־SMS',tkBtn:'להזמנת התפריט לאיסוף עצמי ←',cyo:'להרכבה אישית ↗',kzA:'בד״ץ מהדרין · הרב רובין',kzB:'פיצה – ברכת המוציא',nDeals:'מבצעים',cm28:'28 ס״מ',cm45:'45 ס״מ',d4H:'3 פיצות XL <span class="cm">(45 ס״מ)</span> + תוספת על כל אחת<br><span class="price">200₪</span>',d4P:'שלוש פיצות ענק בקוטר 45 ס״מ, כל אחת עם תוספת לבחירה, ב־200₪.',d2H:'פיצה קטנה <span class="cm">(28 ס״מ)</span> + פחית<br><span class="price">34₪</span>',d2P:'פיצה קטנה בקוטר 28 ס״מ ופחית ב־34₪.',nMenu:'תפריט',det:'רכיבים ופרטים',from:'החל מ־',close:'סגירה',woltO:'להזמנה ב־Wolt',rDate:'הדירוג, מספר הביקורות והביקורות מוצגים כפי שנרשמו בגוגל ב־20 בדצמבר 2026; ייתכן שהשתנו מאז.',pickBtn:'להזמנה בטלפון · 058-790-3939',lAcc:'הצהרת נגישות',lPriv:'מדיניות פרטיות',alg:'<strong>אלרגנים:</strong> בצק הפיצה והפסטה שלנו מכילים גלוטן, וכל המנות מוכנות במטבח חלבי. חלק מהמנות מכילות ביצה, דגים (טונה, סלמון) או אגוזי מלך (פיצה עז ודבש). יש לכם אלרגיה? שאלו אותנו לפני ההזמנה.',woltN:'הזמנה ב־Wolt עשויה לכלול תוספת למחיר לעומת המחירים שבאתר.',nKosher:'כשרות',nReviews:'ביקורות',nVisit:'איך מגיעים',order:'להזמנה',kicker:'פיצרייה כשרה · ירושלים',full:'לתפריט המלא',
+
+kH:'בהשגחה כשרה מהודרת',kP:'בהשגחת בד״ץ מהדרין, הרב אברהם רובין.',hamotzi:'הפיצה שלנו – ברכת המוציא',
+mK:'ישר מהתנור',mH:'התפריט',piesH:'המיוחדות שלנו',ownH:'הרכבה אישית',base:'רטב פיצה או רטב לבן',
+t5:'<strong>5₪ ליח׳:</strong> פטריות, זיתים, בצל, פלפלים ירוקים, פלפלים אדומים, עגבניות, תירס, אננס',t10:'<strong>10₪ ליח׳:</strong> סלמון מעושן, טונה, קממבר, גבינת עיזים, בולגרית',
+comboH:'הקומבואים',mealsH:'ארוחות אישיות',pastaT:'תוספות לפסטה 10₪ ליח׳: פטריות, 3 גבינות, סלמון מעושן, טונה',drinksH:'משקאות',cm:'ס״מ',cm38:'38 ס״מ',
+dK:'המבצעים שלנו',dH:'2 פיצות גדולות <span class="cm">(38 ס״מ)</span> + שתייה גדולה<br><span class="price">100₪</span>',dP:'שתי פיצות גדולות בקוטר 38 ס״מ ושתייה גדולה ב־100₪. לא כולל כפל מבצעים.',dBtn:'להזמנה בטלפון ·',
+rK:'מה הלקוחות אומרים',rCount:'105 ביקורות בגוגל',rNote:'ביקורות מגוגל מפות. הן נכתבו בצרפתית; הנוסח בעברית הוא תרגום שלנו.',trFr:'תורגם מצרפתית',rBtn:'לביקורות שלנו בגוגל',
+oK:'רעבים?',oH:'הזמנת משלוח',oP:'הזמינו באפליקציה המועדפת עליכם, התקשרו אלינו או עקבו אחרינו באינסטגרם.',wolt:'דירוג 8.4/10 מ־50 לקוחות ב־Wolt (נכון ל־20 בדצמבר 2026)',oBtn:'להזמנה',soonS:'קישור בקרוב',soon:'בקרוב',follow:'לעקוב',callT:'התקשרו אלינו',call:'חיוג',
+aLab:'כתובת',addr:'משה הס 3, ירושלים',maps:'פתיחה במפות',pLab:'טלפון ומייל',hLab:'שעות פתיחה',hours:'א׳–ה׳ 11:30–22:00<br>מוצ״ש 19:00–23:00',shabbat:'יום שישי: סגור',fK:'כשר · בד״ץ מהדרין, הרב אברהם רובין · הפיצה – המוציא',newL:'חדש'}};
+const D={
+en:{dishes:[['Create your own','Tomato sauce or white sauce base, then add the toppings you love.',['S 30₪','L 55₪','XL 70₪']],['Tunisian','Specialty pie, no cheese: tuna, onions, garlic, black olives, mushrooms. Add an egg on top for 10₪.',['S 45₪','L 75₪','XL 90₪','Egg +10₪']],['Salmon','Specialty pie: mozzarella and smoked salmon.',['S 45₪','L 75₪','XL 90₪']],['Rosemary','Specialty pie: brie, garlic confit and rosemary.',['S 45₪','L 75₪','XL 90₪']],['Goat ’n Honey','Specialty pie: goat cheese, walnuts and a drizzle of honey.',['S 45₪','L 75₪','XL 90₪']],['3 Cheese','Specialty pie: mozzarella, brie and goat cheese.',['S 45₪','L 75₪','XL 90₪']],['White base','Create your own on our white sauce base, then add your toppings.',['S 30₪','L 55₪','XL 70₪']],['The Italian','Pesto, cherry tomatoes, goat cheese and melted cheese.',[]],['Oven baked pasta','Tomato sauce or white sauce base, baked in the oven. Add mushrooms, 3 cheeses, tuna or smoked salmon.',['36₪','Toppings +10₪']]],
+pies:[['3 Cheese','Mozzarella, brie, goat cheese'],['Salmon','Mozzarella, smoked salmon'],['Rosemary','Brie, garlic confit, rosemary'],['Tunisian (no cheese)','Tuna, onions, garlic, black olives, mushrooms · Egg on top +10₪'],['Goat ’n Honey','Goat cheese, walnuts, a drizzle of honey'],['White Forest','Onions, garlic, black olives, mushrooms']],
+combos:[['Hot &amp; delicious slice','','12₪'],['Best Friends Trio','2 slices and a drink','30₪'],['Delicious Duo','1 small pizza + 1 can','34₪'],['Double Trouble','2 large pizzas + 1 large drink','100₪'],['Triple Treat','3 XL pizzas (45 cm), 1 topping on each','200₪']],
+meals:[['Oven baked pastas','Tomato sauce or white sauce base','36₪'],['Loaded baked potato','','34₪'],['Soup of the day*','','30₪'],['Garlic bread','','16₪']],
+drinks:[['Soft drinks / soda water','Small / large','10 / 15₪'],['Water','Small / large','10 / 12₪'],['Beer','','15₪'],['Wine','','39₪']]},
+fr:{dishes:[['Composez la vôtre','Base sauce tomate ou sauce blanche, puis ajoutez vos garnitures préférées.',['S 30₪','L 55₪','XL 70₪']],['Tunisienne','Pizza signature sans fromage : thon, oignons, ail, olives noires, champignons. Ajoutez un œuf par-dessus pour 10₪.',['S 45₪','L 75₪','XL 90₪','Œuf +10₪']],['Saumon','Pizza signature : mozzarella et saumon fumé.',['S 45₪','L 75₪','XL 90₪']],['Romarin','Pizza signature : brie, ail confit et romarin.',['S 45₪','L 75₪','XL 90₪']],['Chèvre-miel','Pizza signature : fromage de chèvre, noix et un filet de miel.',['S 45₪','L 75₪','XL 90₪']],['3 Fromages','Pizza signature : mozzarella, brie et fromage de chèvre.',['S 45₪','L 75₪','XL 90₪']],['Base blanche','Composez la vôtre sur notre base sauce blanche, puis ajoutez vos garnitures.',['S 30₪','L 55₪','XL 70₪']],['L’Italienne','Pesto, tomates cerises, chèvre et fromage fondu.',[]],['Pâtes au four','Base sauce tomate ou sauce blanche, gratinées au four. Ajoutez champignons, 3 fromages, thon ou saumon fumé.',['36₪','Suppléments +10₪']]],
+pies:[['3 Fromages','Mozzarella, brie, fromage de chèvre'],['Saumon','Mozzarella, saumon fumé'],['Romarin','Brie, ail confit, romarin'],['Tunisienne (sans fromage)','Thon, oignons, ail, olives noires, champignons · Œuf par-dessus +10₪'],['Chèvre-miel','Fromage de chèvre, noix, un filet de miel'],['White Forest','Oignons, ail, olives noires, champignons']],
+combos:[['Part de pizza bien chaude','','12₪'],['Best Friends Trio','2 parts et une boisson','30₪'],['Delicious Duo','1 petite pizza + 1 canette','34₪'],['Double Trouble','2 grandes pizzas + 1 grande boisson','100₪'],['Triple Treat','3 pizzas XL (45 cm), 1 garniture sur chacune','200₪']],
+meals:[['Pâtes au four','Base sauce tomate ou sauce blanche','36₪'],['Pomme de terre au four garnie','','34₪'],['Soupe du jour*','','30₪'],['Pain à l’ail','','16₪']],
+drinks:[['Sodas / eau gazeuse','Petit / grand','10 / 15₪'],['Eau','Petite / grande','10 / 12₪'],['Bière','','15₪'],['Vin','','39₪']]},
+he:{dishes:[['הרכבה אישית','רטב פיצה או רטב לבן, ואז מוסיפים את התוספות שאתם אוהבים.',['S 30₪','L 55₪','XL 70₪']],['טוניסאי','מהמיוחדות שלנו, ללא גבינה: טונה, בצל, שום, זיתים שחורים, פטריות. אפשר להוסיף ביצה מלמעלה ב־10₪.',['S 45₪','L 75₪','XL 90₪','ביצה +10₪']],['סלמון','מהמיוחדות שלנו: מוצרלה וסלמון מעושן.',['S 45₪','L 75₪','XL 90₪']],['רוזמרין','מהמיוחדות שלנו: ברי, שום קונפי ורוזמרין.',['S 45₪','L 75₪','XL 90₪']],['עז ודבש','מהמיוחדות שלנו: גבינת עיזים, אגוזי מלך וזילוף של דבש.',['S 45₪','L 75₪','XL 90₪']],['3 גבינות','מהמיוחדות שלנו: מוצרלה, ברי וגבינת עיזים.',['S 45₪','L 75₪','XL 90₪']],['בסיס לבן','הרכבה אישית על רטב לבן, ואז מוסיפים תוספות.',['S 30₪','L 55₪','XL 70₪']],['האיטלקית','פסטו, עגבניות שרי, גבינת עיזים וגבינה מותכת.',[]],['פסטה מוקרמת','ברטב פיצה או ברטב לבן, מוקרמת בתנור. אפשר להוסיף פטריות, 3 גבינות, סלמון מעושן או טונה.',['36₪','תוספות 10₪']]],
+pies:[['3 גבינות','מוצרלה, ברי, גבינת עיזים'],['סלמון','מוצרלה, סלמון מעושן'],['רוזמרין','ברי, שום קונפי, רוזמרין'],['טוניסאי (ללא גבינה)','טונה, בצל, שום, זיתים שחורים, פטריות · ביצה מלמעלה ‎+10₪'],['עז ודבש','גבינת עיזים, אגוזי מלך, זילוף של דבש'],['וויט פורסט','בצל, שום, זיתים שחורים, פטריות']],
+combos:[['משולש חם וטעים','','12₪'],['טריו חברים טובים','2 משולשים ושתייה','30₪'],['זוג מושלם','פיצה קטנה + פחית','34₪'],['דאבל דיל','2 פיצות גדולות + שתייה גדולה','100₪'],['טריפל טריט','3 פיצות XL (45 ס״מ), תוספת על כל פיצה','200₪']],
+meals:[['פסטה מוקרמת','רטב פיצה או רטב לבן','36₪'],['תפוח אדמה מוקרם','','34₪'],['מרק היום*','','30₪'],['לחם שום','','16₪']],
+drinks:[['שתייה קלה / סודה','קטן / גדול','10 / 15₪'],['מים מינרליים','קטן / גדול','10 / 12₪'],['בירה','','15₪'],['יין','','39₪']]}};
+const imgs=['img/margherita.webp','img/tunisienne.webp','img/salmon.webp','img/rosemary.webp','img/walnut.webp','img/red.webp','img/white.webp','img/pesto.webp','img/penne.webp'],TRAY=8;
+const strip=['img/rosemary-side.webp','img/pesto-side.webp','img/walnut-side.webp','img/penne.webp'];
+const $=id=>document.getElementById(id);
+const count=$('count'),wheel=$('wheel'),stage=$('stage'),hinfo=$('hinfo'),dlg=$('det');let pos=0,L='en',G={};const SL=imgs.length,STEP=360/SL,from=['30','45','45','45','45','45','30','','36'];
+const revs=[
+['Rivka B.','Equipe super agréable , accueil et service souriant , et pizzas excellentes !!!! Je recommande vivement !!!!!!','Super friendly team, smiling welcome and service, and excellent pizzas!!!! Highly recommend!!!!!!','צוות נעים מאוד, קבלת פנים ושירות עם חיוך, ופיצות מעולות!!!! ממליצה בחום!!!!!!'],
+['Franck S.','Pizza authentique avec un accueil chaleureux<br>Mérite le détour 😉','Authentic pizza with a warm welcome<br>Worth the detour 😉','פיצה אותנטית עם קבלת פנים חמה<br>שווה את הדרך 😉'],
+['Alain B.','Très bonne pizza, très bon accueil , service rapide, je conseille vivement','Very good pizza, very good welcome, fast service, I highly recommend it','פיצה טובה מאוד, קבלת פנים טובה מאוד, שירות מהיר, ממליץ בחום'],
+['Naama S.','Pizza excellent avec la meilleure équipe et le meilleur des services<br>Avec un emplacement de rêve 😍','Excellent pizza with the best team and the best service<br>In a dream location 😍','פיצה מצוינת עם הצוות הכי טוב והשירות הכי טוב<br>במיקום חלומי 😍'],
+['Sarah G.','Très bonnes pizzas 🍕<br>Le service est rapide et dynamique. Nous reviendrons!!','Very good pizzas 🍕<br>The service is fast and lively. We will be back!!','פיצות טובות מאוד 🍕<br>השירות מהיר ודינמי. נחזור!!'],
+['Audélia S.','J\'adore les pizzas de ce restaurant.<br>Nous y avons été en famille et nous avons adoré','I love this restaurant’s pizzas.<br>We went as a family and loved it','אני מתה על הפיצות של המסעדה הזאת.<br>הגענו עם המשפחה ונהנינו מאוד'],
+['Elvis T.','Franchement une super pizza à 5 min de la Mamila.<br>Merci Yael pour le plan','Honestly a great pizza 5 minutes from Mamilla.<br>Thanks Yael for the tip','באמת פיצה מעולה 5 דקות מממילא.<br>תודה יעל על הטיפ'],
+['Sarah D.','Excellente pizzeria !!! Je recommande vivement !','Excellent pizzeria!!! Highly recommend!','פיצרייה מצוינת!!! ממליצה בחום!'],
+['Illann G.','Meilleure pizza de jerusalem','Best pizza in Jerusalem','הפיצה הכי טובה בירושלים']];
+const RV={fr:1,en:2,he:3};
+const drawRevs=()=>{const i=RV[L],h=L==='he';$('revs').innerHTML=revs.map(r=>`<figure class="rev" lang="${L}" dir="${h?'rtl':'ltr'}"><div class="st" aria-label="5/5">★★★★★</div><blockquote>${r[i]}</blockquote><figcaption><bdi>${r[0]}</bdi><span>Google${L==='fr'?'':' · '+T[L].trFr}</span></figcaption></figure>`).join('')};
+$('strip').innerHTML=strip.map(i=>`<img src="${i}" alt="" loading="lazy">`).join('');
+const render=l=>{
+  L=T[l]?l:'en';const t=T[L],d=D[L],h=document.documentElement;
+  h.lang=L;h.dir=L==='he'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t[e.dataset.t]);
+  document.querySelectorAll('[data-sz]').forEach(e=>{const p=e.dataset.sz.split(',');e.innerHTML=['S · 28','L · 38','XL · 45'].map((s,i)=>`<span>${s} ${t.cm}<b>${p[i]}₪</b></span>`).join('')});
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  geo();info(false);drawRevs();
+  $('pies').innerHTML=d.pies.map(([n,x])=>`<li><strong>${n}</strong><span>${x}</span></li>`).join('');
+  const row=([n,x,p])=>`<li><div><strong>${n.replace('*',`<b class="new">${t.newL}</b>`)}</strong>${x?`<span>${x}</span>`:''}</div><em dir="ltr">${p}</em></li>`;
+  for(const k of ['combos','meals','drinks'])$(k).innerHTML=d[k].map(row).join('');
+  try{sessionStorage.setItem('lang',L)}catch(e){}
+};
+const n=()=>D[L].dishes.length;
+const act=()=>((Math.round(pos)%SL)+SL)%SL;
+wheel.innerHTML='<div class="disc" id="disc"></div>'+imgs.map((im,k)=>`<button class="dish${k===TRAY?' tray':''}" data-k="${k}" tabindex="-1"><img src="${im}" alt="" draggable="false"></button>`).join('');
+const geo=()=>{const W=stage.clientWidth,H=stage.clientHeight,m=W<760,rtl=document.documentElement.dir==='rtl';
+  const size=m?Math.min(W*.6,270):Math.min(H*.46,W*.3),R=size*.545/Math.sin(Math.PI/SL),fa=m?270:(rtl?340:200),fx=m?W/2:(rtl?W*.32:W*.68),fy=m?H*.47:H*.48;
+  const r=fa*Math.PI/180;G={size,R,fa,cx:fx-R*Math.cos(r),cy:fy-R*Math.sin(r),dir:rtl&&!m?-1:1,px:size*1.1};
+  const b=$('disc'),br=R+size*(m?.6:.56);b.style.width=b.style.height=2*br+'px';
+  wheel.querySelectorAll('.dish').forEach(el=>{const k=+el.dataset.k,t=-k*STEP*G.dir*Math.PI/180;el.style.width=el.style.height=size+'px';el.style.transform=`translate(${R*Math.cos(t)-size/2}px,${R*Math.sin(t)-size/2}px)`;if(k===TRAY)el.firstChild.style.transform=`rotate(${-(G.fa+k*STEP*G.dir)}deg)`});
+  turn()};
+const pad=x=>String(x).padStart(2,'0');
+const turn=()=>{wheel.style.transform=`translate(${G.cx}px,${G.cy}px) rotate(${G.fa+pos*STEP*G.dir}deg)`;count.textContent=`${pad(act()+1)} / ${pad(n())}`};
+const WOLT='https://wolt.com/en/isr/jerusalem/restaurant/pizzelia-je';
+const wtip=()=>document.querySelectorAll('a[href*="wolt.com"]').forEach(a=>{a.classList.add('wtip');a.dataset.tip=T[L].woltN;if(a.classList.contains('btn'))a.classList.add('wolt');const b=a.querySelector('.btn');if(b)b.classList.add('wolt')});
+const info=a=>{const t=T[L],[nm,ds,tags]=D[L].dishes[act()],c=a===false?'':' anim',f=from[act()];
+  hinfo.innerHTML=`<p class="kicker${c}">${t.kicker}</p><h1 class="${c}">${nm}</h1><p class="d${c}">${ds}</p><div class="tags${c}">${tags.map(x=>`<span dir="ltr">${x}</span>`).join('')}</div><div class="acts${c}"><a class="btn" href="${WOLT}" target="_blank" rel="noopener">${t.woltO}</a><a class="btn" href="tel:+972587903939">${t.pickBtn}</a>${f==='30'?`<a class="linkbtn" href="#build">${t.cyo}</a>`:`<button class="linkbtn" id="detB">${t.det} ↗</button>`}</div>`;
+  if($('detB'))$('detB').onclick=openDet;wtip();turn()};
+let last=-1;const go=d=>{pos=Math.round(pos)+d;const i=act();wheel.classList.remove('drag');if(i!==last){last=i;info()}else turn()};
+const openDet=()=>{const t=T[L],i=act(),[nm,ds,tags]=D[L].dishes[i];pause(15000);
+  dlg.innerHTML=`<button class="x" aria-label="${t.close}">✕</button><div class="det${i===TRAY?' tray':''}"><img src="${imgs[i]}" alt=""><div><h3 id="detT">${nm}</h3><p>${ds}</p><div class="tags">${tags.map(x=>`<span dir="ltr">${x}</span>`).join('')}</div></div><div class="acts"><a class="btn" href="${WOLT}" target="_blank" rel="noopener">${t.woltO}</a><a class="btn line" href="tel:+972587903939">${t.call} · <bdi>058-790-3939</bdi></a></div></div>`;
+  dlg.querySelector('.x').onclick=()=>dlg.close();wtip();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+/* autoplay: turns by itself, pauses while the visitor interacts */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let hold=0,hover=false;
+const pause=ms=>{hold=Date.now()+ms};
+setInterval(()=>{if(still||hover||dlg.open||document.hidden||drag||Date.now()<hold)return;const r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;go(1)},3600);
+$('top').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});$('top').addEventListener('pointerleave',()=>{hover=false});
+/* drag / swipe: the board follows the finger, then settles on the nearest pizza */
+let drag=null,moved=false;
+stage.addEventListener('pointerdown',e=>{if(e.button)return;drag={x:e.clientX,y:e.clientY,p:pos,id:e.pointerId};moved=false;pause(9000)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const m=stage.clientWidth<760;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.abs(dx)<8)return;if(!moved&&Math.abs(dy)>Math.abs(dx))return(drag=null);
+  if(!moved){moved=true;wheel.classList.add('drag');try{stage.setPointerCapture(drag.id)}catch(_){}}
+  pos=m?drag.p+dx/G.px:drag.p-dx/G.px*G.dir;turn();const i=act();if(i!==last){last=i;info()}});
+const end=()=>{if(!drag)return;drag=null;if(moved){wheel.classList.remove('drag');go(0)}};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+wheel.addEventListener('click',e=>{if(moved){moved=false;return}const el=e.target.closest('.dish');if(!el)return;pause(9000);let d=((+el.dataset.k-Math.round(pos))%SL+SL)%SL;if(d>SL/2)d-=SL;d?go(d):openDet()});
+$('prev').onclick=()=>{pause(9000);go(-1)};
+$('next').onclick=()=>{pause(9000);go(1)};
+new ResizeObserver(geo).observe(stage);
+let start='he';try{start=sessionStorage.getItem('lang')||'he'}catch(e){}
+if(!T[start])start='he';
+render(start);
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>render(b.dataset.l));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||dlg.open)return;if(e.key==='ArrowRight'){pause(9000);go(1)}if(e.key==='ArrowLeft'){pause(9000);go(-1)}});
+}
+</script>
+<script>
+(()=>{
+const WA='972587732790';
+const B={
+en:{added:'Added to your takeaway order!',seeCart:'View my takeaway order',pick:'🛍️ Takeaway only, no delivery: you pick up your order at Hess St 3, Jerusalem, and pay in store (cash, card, Cibus or 10bis).',fullMenu:'See the full menu',fullMenu2:'See the full menu ↓',count:n=>`${n} item${n>1?'s':''} in your takeaway order`,k:'Create your own',h:'Build your pizza',est:'Price',reset:'Start over',add:'Add to my takeaway order',cartH:'My takeaway order',total:'Total',name:'First name',time:'Pickup time',note:'Note (optional)',
+fine:'Takeaway only. The order is sent to Pizzélia on WhatsApp; the pizzeria confirms it.',send:'Send my order on WhatsApp',rm:'Remove',
+sz:['Small','Large','Extra large'],tabs:['Sauce','Toppings 5₪','Toppings 10₪'],sauce:['Tomato sauce','White sauce'],incl:'included',side:['Whole pizza','Left half','Right half'],sideH:'Where?',half:'½',
+tops:{mush:'Mushrooms',oliv:'Olives',onio:'Onions',gpep:'Green peppers',rpep:'Red peppers',toma:'Tomatoes',corn:'Corn',pine:'Pineapple',tuna:'Tuna',salm:'Smoked salmon',camb:'Camembert',chev:'Goat cheese',bulg:'Bulgarian cheese'},
+msgH:'Hello Pizzélia! New TAKEAWAY order from the website:',msgP:'Pizza',msgName:'Name',msgTime:'Pickup at',msgNote:'Note',msgTot:'Total',noTop:'no toppings',cyo:'Build your own ↗'},
+fr:{added:'Ajoutée à votre commande à emporter !',seeCart:'Voir ma commande à emporter',pick:'🛍️ À emporter uniquement, pas de livraison : vous venez chercher votre commande au 3 rue Hess, Jérusalem, et vous payez au magasin (espèces, carte, Cibus ou 10bis).',fullMenu:'Voir tout le menu',fullMenu2:'Voir tout le menu ↓',count:n=>`${n} article${n>1?'s':''} dans votre commande à emporter`,k:'Composez la vôtre',h:'Créez votre pizza',est:'Prix',reset:'Recommencer',add:'Ajouter à ma commande à emporter',cartH:'Ma commande à emporter',total:'Total',name:'Prénom',time:'Heure de retrait',note:'Remarque (facultatif)',
+fine:'À emporter uniquement. La commande est envoyée à Pizzélia sur WhatsApp ; la pizzeria la confirme.',send:'Envoyer ma commande sur WhatsApp',rm:'Retirer',
+sz:['Petite','Grande','Très grande'],tabs:['Sauce','Garnitures 5₪','Garnitures 10₪'],sauce:['Sauce tomate','Sauce blanche'],incl:'inclus',side:['Pizza entière','½ gauche','½ droite'],sideH:'Où ?',half:'½',
+tops:{mush:'Champignons',oliv:'Olives',onio:'Oignons',gpep:'Poivrons verts',rpep:'Poivrons rouges',toma:'Tomates',corn:'Maïs',pine:'Ananas',tuna:'Thon',salm:'Saumon fumé',camb:'Camembert',chev:'Chèvre',bulg:'Bulgarit'},
+msgH:'Bonjour Pizzélia ! Nouvelle commande À EMPORTER depuis le site :',msgP:'Pizza',msgName:'Prénom',msgTime:'Retrait à',msgNote:'Remarque',msgTot:'Total',noTop:'sans garniture',cyo:'Composer la mienne ↗'},
+he:{added:'נוסף להזמנה לאיסוף עצמי!',seeCart:'להזמנה שלי לאיסוף עצמי',pick:'🛍️ איסוף עצמי בלבד, ללא משלוח: אוספים את ההזמנה ממשה הס 3, ירושלים, ומשלמים בחנות (מזומן, אשראי, סיבוס או תן ביס).',fullMenu:'לכל התפריט',fullMenu2:'לכל התפריט ↓',count:n=>`${n} פריטים בהזמנה לאיסוף עצמי`,k:'הרכבה אישית',h:'הרכיבו את הפיצה שלכם',est:'מחיר',reset:'להתחיל מחדש',add:'להוסיף להזמנה לאיסוף עצמי',cartH:'ההזמנה שלי – איסוף עצמי',total:'סה״כ',name:'שם פרטי',time:'שעת איסוף',note:'הערה (לא חובה)',
+fine:'איסוף עצמי בלבד. ההזמנה נשלחת לפיצליה בוואטסאפ; הפיצרייה מאשרת אותה.',send:'לשלוח את ההזמנה בוואטסאפ',rm:'הסרה',
+sz:['קטנה','גדולה','ענקית'],tabs:['רטב','תוספות 5₪','תוספות 10₪'],sauce:['רטב פיצה','רטב לבן'],incl:'כלול',side:['מגש שלם','חצי שמאל','חצי ימין'],sideH:'איפה?',half:'½',
+tops:{mush:'פטריות',oliv:'זיתים',onio:'בצל',gpep:'פלפלים ירוקים',rpep:'פלפלים אדומים',toma:'עגבניות',corn:'תירס',pine:'אננס',tuna:'טונה',salm:'סלמון מעושן',camb:'קממבר',chev:'גבינת עיזים',bulg:'בולגרית'},
+msgH:'שלום פיצליה! הזמנה חדשה לאיסוף עצמי מהאתר:',msgP:'פיצה',msgName:'שם',msgTime:'איסוף בשעה',msgNote:'הערה',msgTot:'סה״כ',noTop:'בלי תוספות',cyo:'להרכבה אישית ↗'}};
+const SIZES=[['S',28,30],['L',38,55],['XL',45,70]];
+const TOPS=[['mush',5],['oliv',5],['onio',5],['gpep',5],['rpep',5],['toma',5],['corn',5],['pine',5],['tuna',10],['salm',10],['camb',10],['chev',10],['bulg',10]];
+const PRICE=Object.fromEntries(TOPS);
+/* seeded random so every topping always lands in the same nice spots */
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>7)>>>0)%10000/10000));
+const SH={
+mush:()=>`<g filter="url(#tsh)"><path d="M-15 3C-15-9-8-15 0-15S15-9 15 3C11 5 7 4 5 4v7c0 3-2 5-5 5s-5-2-5-5V4C-7 4-11 5-15 3z" fill="url(#gMu)" stroke="#7a5333" stroke-width="1.1"/><path d="M-12 0C-11-8-6-12 0-12S11-8 12 0" fill="none" stroke="#b88c5f" stroke-width="1.4" opacity=".7"/><path d="M-3 5v7M0 5v8M3 5v7" stroke="#d6c0a0" stroke-width=".8"/><ellipse cx="-5" cy="-7" rx="4" ry="2" fill="#fff" opacity=".28"/></g>`,
+oliv:()=>`<g filter="url(#tsh)"><path d="M0-9.5a9.5 8.8 0 1 1 0 17.6A9.5 8.8 0 1 1 0-9.5zm0 5.2a3.6 3.4 0 1 0 0 6.8a3.6 3.4 0 1 0 0-6.8z" fill="url(#gOl)" fill-rule="evenodd"/><path d="M-6-5a8 7 0 0 1 9-2.6" stroke="#9a9090" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/></g>`,
+onio:()=>`<g filter="url(#tsh)" fill="none" stroke-linecap="round"><path d="M-15 5a15.5 15.5 0 0 1 30 0" stroke="#8e3f7c" stroke-width="3.6" opacity=".9"/><path d="M-15 5a15.5 15.5 0 0 1 30 0" stroke="#f3dcef" stroke-width="1.2" opacity=".9"/><path d="M-10 5a10.5 10.5 0 0 1 20 0" stroke="#a6538f" stroke-width="3" opacity=".85"/><path d="M-10 5a10.5 10.5 0 0 1 20 0" stroke="#f7e6f3" stroke-width="1" opacity=".9"/></g>`,
+gpep:()=>`<g filter="url(#tsh)"><path d="M-17 5C-8-9 8-9 17 5c-1 2-3 3-4 2C6-3-6-3-13 7c-2 1-4 0-4-2z" fill="url(#gGp)" stroke="#16501a" stroke-width=".8"/><path d="M-11 1C-4-5 4-5 10 0" stroke="#c9f5a8" stroke-width="1.3" fill="none" opacity=".75" stroke-linecap="round"/></g>`,
+rpep:()=>`<g filter="url(#tsh)"><path d="M-17 5C-8-9 8-9 17 5c-1 2-3 3-4 2C6-3-6-3-13 7c-2 1-4 0-4-2z" fill="url(#gRp)" stroke="#7a1209" stroke-width=".8"/><path d="M-11 1C-4-5 4-5 10 0" stroke="#ffc2a8" stroke-width="1.3" fill="none" opacity=".75" stroke-linecap="round"/></g>`,
+toma:()=>`<g filter="url(#tsh)"><circle r="16" fill="url(#gTs)"/><circle r="13.2" fill="url(#gTf)"/><g fill="url(#gTg)"><path d="M0-1.5C-2-5-2.5-9.5 0-11.5C2.5-9.5 2-5 0-1.5z" transform="rotate(0)"/><path d="M0-1.5C-2-5-2.5-9.5 0-11.5C2.5-9.5 2-5 0-1.5z" transform="rotate(90)"/><path d="M0-1.5C-2-5-2.5-9.5 0-11.5C2.5-9.5 2-5 0-1.5z" transform="rotate(180)"/><path d="M0-1.5C-2-5-2.5-9.5 0-11.5C2.5-9.5 2-5 0-1.5z" transform="rotate(270)"/></g><g fill="#fbe2a0" opacity=".95"><ellipse cx="-1" cy="-7" rx="1" ry="1.5"/><ellipse cx="1" cy="-5" rx="1" ry="1.5"/><ellipse cx="7" cy="-1" rx="1.5" ry="1"/><ellipse cx="5" cy="1" rx="1.5" ry="1"/><ellipse cx="1" cy="7" rx="1" ry="1.5"/><ellipse cx="-1" cy="5" rx="1" ry="1.5"/><ellipse cx="-7" cy="1" rx="1.5" ry="1"/><ellipse cx="-5" cy="-1" rx="1.5" ry="1"/></g><circle r="2.6" fill="#f58f72"/><ellipse cx="-6" cy="-8" rx="5" ry="2.4" fill="#fff" opacity=".3" transform="rotate(-30)"/></g>`,
+corn:()=>`<g filter="url(#tsh)">${[[-6,0],[3,4],[2,-6],[-2,7]].map(([x,y])=>`<path d="M${x-3.6} ${y-2.6}q0-1.6 1.6-1.6h4q1.6 0 1.6 1.6v3.4q0 2.4-3.6 2.4t-3.6-2.4z" fill="url(#gCo)" stroke="#c48d0e" stroke-width=".6"/><ellipse cx="${x-1}" cy="${y-1.6}" rx="1.4" ry=".9" fill="#fff8d2" opacity=".75"/>`).join('')}</g>`,
+pine:()=>`<g filter="url(#tsh)"><path d="M-10-7q1-2 3-2h14q2 0 2 2l-3 14q-.5 2-2.5 2h-9q-2 0-2.5-2z" fill="url(#gPi)" stroke="#c99a1c" stroke-width=".9"/><path d="M-6-6l2 14M-1-7l1 15M4-7l-.5 15" stroke="#e2ad2a" stroke-width=".8" opacity=".8"/><path d="M-7-6h12" stroke="#fffbd8" stroke-width="1.4" opacity=".7" stroke-linecap="round"/></g>`,
+tuna:()=>`<g filter="url(#tsh)"><path d="M-13-1q1-8 8-8q4-4 10-1q8 1 8 8q1 8-7 9q-5 4-11 1q-9 0-8-9z" fill="url(#gTu)" stroke="#8d6f58" stroke-width=".9"/><path d="M-7-5q3 4 1 9M0-7q3 5 1 11M6-5q2 4 0 8" stroke="#a88a72" stroke-width="1" fill="none"/><path d="M-4-6q4-2 8 0" stroke="#f3e6d6" stroke-width="1.2" fill="none" opacity=".8"/></g>`,
+salm:()=>`<g filter="url(#tsh)" opacity=".97"><path d="M-18 3Q-12-9 0-6T18-4Q14 8 2 5T-18 3z" fill="url(#gSa)" stroke="#d35a32" stroke-width=".8"/><path d="M-12 0q5-6 10-3M-5 2q5-6 11-3M3 2q5-5 10-3" stroke="#ffe0cf" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/><path d="M-10-3q6-4 14-2" stroke="#fff" stroke-width="1" fill="none" opacity=".45"/></g>`,
+camb:()=>`<g filter="url(#tsh)"><path d="M-13 7L0-13L13 7Q0 12-13 7z" fill="url(#gCa)" stroke="#e2cf98" stroke-width=".8"/><path d="M-13 7Q0 12 13 7" stroke="#f8f5ec" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-13 7Q0 12 13 7" stroke="#d9cdb3" stroke-width=".8" fill="none"/><path d="M-4-4L1-9" stroke="#fffbe8" stroke-width="1.4" stroke-linecap="round" opacity=".8"/></g>`,
+chev:()=>`<g filter="url(#tsh)"><circle r="12.5" fill="#ddd8cd"/><circle r="10.8" fill="url(#gCh)"/><circle cx="3" cy="2" r="1.3" fill="#e9e4d8"/><circle cx="-4" cy="4" r="1" fill="#e9e4d8"/><ellipse cx="-3" cy="-5" rx="4.5" ry="2" fill="#fff" opacity=".7"/></g>`,
+bulg:()=>`<g filter="url(#tsh)">${[[-6,-3,5],[4,-6,4],[3,5,5],[-5,6,3.5],[9,1,3]].map(([x,y,s])=>`<path d="M${x-s} ${y-s*.5}l${s*.9} ${-s*.6}l${s*1.1} ${s*.4}l${-s*.1} ${s*1.2}l${-s*1.2} ${s*.3}z" fill="#fcfcf7" stroke="#d6d6c8" stroke-width=".7"/>`).join('')}</g>`};
+const DEFS=`<defs>
+<filter id="tsh" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="g2"><feFuncR type="linear" slope=".5" intercept=".68"/><feFuncG type="linear" slope=".5" intercept=".68"/><feFuncB type="linear" slope=".5" intercept=".68"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer><feBlend in="SourceGraphic" in2="g2" mode="multiply" result="b"/><feComposite in="b" in2="SourceGraphic" operator="in" result="c"/><feDropShadow in="c" dx=".5" dy="1.8" stdDeviation="1.5" flood-color="#3a1505" flood-opacity=".5"/></filter>
+<radialGradient id="gMu" cx=".5" cy=".7" r=".8"><stop offset=".35" stop-color="#f1e2c8"/><stop offset=".75" stop-color="#d9bb92"/><stop offset="1" stop-color="#9b6d43"/></radialGradient>
+<radialGradient id="gOl" cx=".35" cy=".3"><stop offset="0" stop-color="#6a615e"/><stop offset=".45" stop-color="#2a2422"/><stop offset="1" stop-color="#0f0c0b"/></radialGradient>
+<linearGradient id="gGp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fae3a"/><stop offset=".5" stop-color="#2d8a2a"/><stop offset="1" stop-color="#175a19"/></linearGradient>
+<linearGradient id="gRp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2533a"/><stop offset=".5" stop-color="#d22a18"/><stop offset="1" stop-color="#8c160c"/></linearGradient>
+<radialGradient id="gTs"><stop offset=".8" stop-color="#d9301c"/><stop offset="1" stop-color="#a11a0e"/></radialGradient>
+<radialGradient id="gTf"><stop offset="0" stop-color="#ff8a6c"/><stop offset=".55" stop-color="#f2533b"/><stop offset="1" stop-color="#e0391f"/></radialGradient>
+<radialGradient id="gTg" cx=".5" cy=".6"><stop offset="0" stop-color="#ffb46a"/><stop offset="1" stop-color="#f07a3c"/></radialGradient>
+<linearGradient id="gCo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#eeb21e"/></linearGradient>
+<linearGradient id="gPi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".6" stop-color="#f7d24a"/><stop offset="1" stop-color="#e6b22b"/></linearGradient>
+<radialGradient id="gTu" cx=".45" cy=".4"><stop offset="0" stop-color="#ead8c4"/><stop offset=".7" stop-color="#cdb197"/><stop offset="1" stop-color="#b3927a"/></radialGradient>
+<linearGradient id="gSa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa27a"/><stop offset=".5" stop-color="#f7754a"/><stop offset="1" stop-color="#e45a2f"/></linearGradient>
+<linearGradient id="gCa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#f0d98f"/></linearGradient>
+<radialGradient id="gCh" cx=".4" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efebe0"/></radialGradient>
+</defs>`;
+const N={mush:10,oliv:11,onio:9,gpep:8,rpep:8,toma:7,corn:13,pine:9,tuna:8,salm:7,camb:7,chev:8,bulg:9};
+const SEED={mush:11,oliv:23,onio:37,gpep:41,rpep:53,toma:67,corn:71,pine:83,tuna:97,salm:101,camb:113,chev:127,bulg:131};
+const icon=k=>`<svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="22" fill="#f6e3b4"/><circle r="22" fill="none" stroke="#e7c98a" stroke-width="2"/><g transform="scale(1.1)">${SH[k]()}</g></svg>`;
+let L='en',size=0,sauce=0,tab=0,side=0,sel=new Map(),cart=[],fresh=null;
+const sideOf=k=>{const h=sel.get(k);return !h?'':h.size===2?'W':[...h][0]};
+const HALF=w=>`<svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/>${w==='W'?'<circle r="7" fill="currentColor"/>':`<path d="M0 -7A7 7 0 0 ${w==='L'?0:1} 0 7Z" fill="currentColor"/>`}</svg>`;
+const $=id=>document.getElementById(id);
+const pieces=(k,sd)=>{const r=rnd(SEED[k]),out=[];const n=sd==='W'?N[k]:Math.ceil(N[k]*1.9);for(let i=0;i<n;i++){const a=i*2.39996+SEED[k]*.61+r()*.9,d=14+Math.sqrt((i+.5)/n)*122+r()*8,x=200+Math.cos(a)*d,y=200+Math.sin(a)*d;if((sd==='L'&&x>192)||(sd==='R'&&x<208)){r();r();continue}out.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(r()*360)|0}) scale(${(1.4+r()*.2).toFixed(2)})"><g class="drop" style="animation-delay:${i*35}ms">${SH[k]()}</g></g>`)}return out.join('')};
+const cheese=()=>{const r=rnd(7);let s='';for(let i=0;i<26;i++){const a=r()*6.283,d=Math.sqrt(r())*135,x=200+Math.cos(a)*d,y=200+Math.sin(a)*d;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(4+r()*9).toFixed(1)}" fill="#e9b863" opacity=".55"/>`}return s};
+let shown=new Set();
+const draw=()=>{const svg=$('bpz');const sc=[.82,.92,1][size];
+  if(!svg.firstChild){svg.innerHTML=DEFS+`<g class="pz"><image class="rb" href="img/base-red.webp" x="4" y="4" width="392" height="392"/><g class="ws"><image href="img/base-white.webp" x="4" y="4" width="392" height="392"/></g><g id="btops"></g></g>`}
+  svg.querySelector('.pz').style.transform=`scale(${sc})`;svg.querySelector('.ws').classList.toggle('on',!!sauce);svg.querySelector('.rb').style.opacity=sauce?0:1;
+  const g=$('btops');
+  TOPS.forEach(([k])=>{let el=g.querySelector(`[data-k="${k}"]`);const sd=sideOf(k);if(el&&el.dataset.sd!==sd){el.remove();el=null}if(sd&&!el){el=document.createElementNS('http://www.w3.org/2000/svg','g');el.dataset.k=k;el.dataset.sd=sd;el.innerHTML=pieces(k,sd);g.appendChild(el)}});
+  let dv=svg.querySelector('.div');const split=[...sel.keys()].some(k=>sideOf(k)!=='W');if(split&&!dv){dv=document.createElementNS('http://www.w3.org/2000/svg','line');dv.setAttribute('class','div');dv.setAttribute('x1',200);dv.setAttribute('x2',200);dv.setAttribute('y1',14);dv.setAttribute('y2',386);svg.querySelector('.pz').appendChild(dv)}if(!split&&dv)dv.remove();
+};
+const price=()=>SIZES[size][2]+[...sel.keys()].reduce((a,k)=>a+PRICE[k],0);
+const ui=()=>{const t=B[L];
+  document.querySelectorAll('[data-b]').forEach(e=>e.textContent=t[e.dataset.b]);
+  $('bsize').innerHTML=SIZES.map(([s,cm,p],i)=>`<button role="radio" aria-checked="${i===size}" data-i="${i}">${s} · <span dir="ltr">${p}₪</span><small>${t.sz[i]} · ${cm} ${L==='he'?'ס״מ':'cm'}</small></button>`).join('');
+  const cnt=[0,[...sel.keys()].filter(k=>PRICE[k]===5).length,[...sel.keys()].filter(k=>PRICE[k]===10).length];
+  $('bside').hidden=tab===0;$('bside').innerHTML=t.side.map((x,i)=>`<button role="radio" aria-checked="${i===side}" data-d="${i}">${HALF('WLR'[i])}${x}</button>`).join('');
+  $('btabs').innerHTML=t.tabs.map((x,i)=>`<button role="tab" aria-selected="${i===tab}" data-i="${i}">${x}${cnt[i]?`<i>${cnt[i]}</i>`:''}</button>`).join('');
+  $('bchips').innerHTML=tab===0?t.sauce.map((x,i)=>`<button class="bchip" aria-pressed="${i===sauce}" data-s="${i}"><svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="22" fill="#e6b874"/><circle r="17" fill="${i?'#f4ead6':'#c8361e'}"/></svg>${x}<small>${t.incl}</small></button>`).join('')
+    :TOPS.filter(([,p])=>p===(tab===1?5:10)).map(([k,p])=>`<button class="bchip" aria-pressed="${sel.has(k)}" data-k="${k}">${sel.has(k)&&sideOf(k)!=='W'?`<span class="hf" title="${t.side[sideOf(k)==='L'?1:2]}">${HALF(sideOf(k))}</span>`:''}${icon(k)}${t.tops[k]}<small dir="ltr">+${p}₪</small></button>`).join('');
+  $('btotal').textContent=price()+'₪';
+  $('bcart').hidden=!cart.length;const nn=cart.reduce((a,c)=>a+(c.qty||1),0);$('bcount').textContent=t.count(nn);
+  draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('#build button');if(!b)return;
+  if(b.closest('#bsize')){size=+b.dataset.i}
+  else if(b.closest('#btabs')){tab=+b.dataset.i}
+  else if(b.dataset.s){sauce=+b.dataset.s}
+  else if(b.dataset.d){side=+b.dataset.d}
+  else if(b.dataset.k){const k=b.dataset.k,want=side===0?['L','R']:[side===1?'L':'R'];const h=sel.get(k)||new Set();const on=want.every(x=>h.has(x));if(on&&h.size===want.length)sel.delete(k);else{if(side===0)sel.set(k,new Set(want));else{const o=want[0];h.has(o)?h.delete(o):h.add(o);h.size?sel.set(k,h):sel.delete(k)}}}
+  else if(b.id==='breset'){sel.clear();sauce=0;size=0;tab=0;side=0}
+  else if(b.id==='badd'){let c=[];try{c=JSON.parse(localStorage.getItem('pzCart')||'[]')}catch(_){}c.push({id:'cyo',size,sauce,tops:[...sel.keys()].map(k=>{const d=sideOf(k);return d==='W'?k:k+':'+d}),qty:1,detail:'',note:''});try{localStorage.setItem('pzCart',JSON.stringify(c))}catch(_){}cart=c;sel.clear();tab=0;ui();$('bcart').scrollIntoView({behavior:'smooth',block:'center'});return}
+  else return;
+  ui()});
+try{cart=JSON.parse(localStorage.getItem('pzCart')||'[]')}catch(_){cart=[]}
+const sync=()=>{const l=document.documentElement.lang;L=B[l]?l:'en';ui()};
+new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+sync();
+})();
+</script>
+<script>(()=>{const d=document.getElementById('certd');document.querySelectorAll('#kbtn,.kz').forEach(a=>{a.href='img/certificat.jpg';a.addEventListener('click',e=>{e.preventDefault();d.showModal()})});d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})})();</script>
+<script>(()=>{const a=document.getElementById('fcart'),N={fr:'Mon panier',en:'My order',he:'ההזמנה שלי'};const f=()=>{let c=[];try{c=JSON.parse(localStorage.getItem('pzCart')||'[]')}catch(e){}const n=c.reduce((s,x)=>s+(x.qty||1),0);a.hidden=!n;a.querySelector('b').textContent=n;a.querySelector('span').textContent=N[document.documentElement.lang]||N.en};f();setInterval(f,1500);addEventListener('storage',f)})();</script>
+<script src="js/reviews.js"></script>
+</body>
+</html>
